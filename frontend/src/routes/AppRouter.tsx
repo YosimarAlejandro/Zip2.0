@@ -8,6 +8,8 @@ import Register from "../pages/Welcome/Register";
 import Contacto from "../pages/Dashboard/Contacto";
 import Configuracion from "../pages/Dashboard/Configuracion";
 import Archivos from "../pages/Dashboard/MisArchivos";
+import PrivacyPolicy from "../pages/Legal/PrivacyPolicy";
+import TermsOfUse from "../pages/Legal/TermsOfUse";
 import AdminTrap from "../pages/Security/AdminTrap";
 import NotFound from "../pages/Security/NotFound";
 import { ROUTES } from "./routeConfig";
@@ -47,6 +49,8 @@ const AppRouter = () => {
         <Route path={ROUTES.CONTACTO} element={<Contacto />} />
         <Route path={ROUTES.CONFIGURACION} element={<Configuracion />} />
         <Route path={ROUTES.ARCHIVOS} element={<Archivos />} />
+        <Route path={ROUTES.PRIVACIDAD} element={<PrivacyPolicy />} />
+        <Route path={ROUTES.TERMINOS} element={<TermsOfUse />} />
 
         {/* Trampa para curiosos y bots escaneando rutas típicas */}
         {TRAP_PATHS.map((path) => (

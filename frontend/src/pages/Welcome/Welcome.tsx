@@ -8,6 +8,7 @@ import HowItWorks from "../../components/home/HowItWorks";
 import Footer from "../../components/layout/Footer";
 import PublicNavbar from "../../components/layout/PublicNavbar";
 import SupportVideoModal from "../../components/shared/SupportVideoModal";
+import AdSlot from "../../components/shared/AdSlot";
 import useFreeCounter from "../../hooks/useFreeCounter";
 import { useTheme } from "../../context/ThemeContext";
 
@@ -61,6 +62,8 @@ export default function Welcome() {
                     remaining={remaining}
                     onOpenSupportModal={() => setShowSupportModal(true)}
                 />
+
+                <AdSlot />
 
                 <SupportedFormats />
                 <HowItWorks />

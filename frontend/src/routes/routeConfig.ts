@@ -7,4 +7,6 @@ export const ROUTES = {
     PERFIL: "/zf/causa",
     CONFIGURACION: "/zf/ajustes",
     CONTACTO: "/zf/soporte",
+    PRIVACIDAD: "/zf/privacidad",
+    TERMINOS: "/zf/terminos",
 } as const;
