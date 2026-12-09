@@ -5,6 +5,7 @@ import ImpactBanner from "../../components/home/ImpactBanner";
 import UploadBox from "../../components/shared/upload/UploadBox";
 import SupportedFormats from "../../components/home/SupportedFormats";
 import HowItWorks from "../../components/home/HowItWorks";
+import FaqSection from "../../components/home/FaqSection";
 import Footer from "../../components/layout/Footer";
 import PublicNavbar from "../../components/layout/PublicNavbar";
 import SupportVideoModal from "../../components/shared/SupportVideoModal";
@@ -67,6 +68,7 @@ export default function Welcome() {
 
                 <SupportedFormats />
                 <HowItWorks />
+                <FaqSection />
             </main>
 
             <Footer />

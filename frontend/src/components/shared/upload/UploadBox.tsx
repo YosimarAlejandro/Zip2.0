@@ -10,6 +10,7 @@ import { processFiles } from "../../../services/fileService";
 import { detectFileCategory } from "../../../services/optimizers/fileClassifier";
 import { recordCompressionResult } from "../../../services/recordsService";
 import { useAuth } from "../../../context/AuthContext";
+import { readUserSettings } from "../../../hooks/useUserSettings";
 import ResultCard from "../ResultCard";
 import FileDropzone from "./FileDropzone";
 
@@ -26,13 +27,17 @@ export default function UploadBox({
 }: UploadBoxProps) {
     const inputRef = useRef<HTMLInputElement>(null);
     const { user } = useAuth();
+    const initialPrefs = readUserSettings();
 
     const [selectedFiles, setSelectedFiles] = useState<SelectedFile[]>([]);
     const [isDragging, setIsDragging] = useState(false);
     const [mode, setMode] = useState<OperationMode>("compress");
-    const [compressionLevel, setCompressionLevel] =
-        useState<CompressionLevel>("medium");
-    const [convertToWebP, setConvertToWebP] = useState(false);
+    const [compressionLevel, setCompressionLevel] = useState<CompressionLevel>(
+        initialPrefs.defaultCompressionLevel
+    );
+    const [convertToWebP, setConvertToWebP] = useState(
+        initialPrefs.defaultConvertToWebP
+    );
     const [loading, setLoading] = useState(false);
     const [progress, setProgress] = useState(0);
     const [statusText, setStatusText] = useState("");
@@ -82,12 +87,13 @@ export default function UploadBox({
             return;
         }
 
+        const prefs = readUserSettings();
+
         try {
             setLoading(true);
             setProgress(5);
             setStatusText("Iniciando motor de optimización...");
 
-            // Liberar blob previo en memoria
             if (result?.downloadUrl) {
                 URL.revokeObjectURL(result.downloadUrl);
             }
@@ -98,7 +104,7 @@ export default function UploadBox({
                     mode,
                     compressionLevel,
                     convertImagesToWebP: convertToWebP,
-                    optimizeBeforeZip: true,
+                    optimizeBeforeZip: prefs.optimizeBeforeZip,
                     onProgress: (p, text) => {
                         setProgress(p);
                         setStatusText(text);
@@ -110,6 +116,18 @@ export default function UploadBox({
 
             setResult(response);
             onCompressionSuccess?.(response);
+
+            if (prefs.showCompletionToast) {
+                Swal.fire({
+                    toast: true,
+                    position: "top-end",
+                    icon: "success",
+                    title: `¡Listo! Ahorraste ${response.reductionPercentage}%`,
+                    showConfirmButton: false,
+                    timer: 2600,
+                    timerProgressBar: true,
+                });
+            }
         } catch (error) {
             const msg =
                 error instanceof Error
@@ -119,7 +137,7 @@ export default function UploadBox({
                 title: "No se pudo completar",
                 text: msg,
                 icon: "warning",
-                confirmButtonColor: "#2563eb",
+                confirmButtonColor: "#0284c7",
             });
         } finally {
             setLoading(false);
